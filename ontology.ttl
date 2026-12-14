@@ -4,10 +4,9 @@
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@base <http://www.gronto.com/> .
 
 <http://www.gronto.com> rdf:type owl:Ontology ;
-                         owl:imports <http://www.gronto.com/boardgames> .
+                         owl:imports <boardgames.ttl> .
 
 :availableOn rdf:type owl:ObjectProperty ;
              rdfs:domain :GameMode ;
