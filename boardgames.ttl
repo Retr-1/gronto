@@ -4,9 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://www.gronto.com/boardgames> rdf:type owl:Ontology ;
-    owl:imports <http://www.gronto.com> ;
-    rdfs:comment "Top 1000 board games. Data source: BoardGameGeek (boardgamegeek.com), via BGG ranks dump (Dec 2026), TidyTuesday 2022-01-25 BGG dump, and D. Samarasinghe, BoardGameGeek Dataset on Board Games, IEEE DataPort 2021." .
+<http://www.gronto.com/boardgames> rdf:type owl:Ontology .
 
 :AbstractStrategy rdf:type owl:NamedIndividual , :Genre ;
     rdfs:label "Abstract Games" .
