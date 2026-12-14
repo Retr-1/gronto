@@ -1,0 +1,694 @@
+@prefix : <http://www.gronto.com/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.gronto.com/> .
+
+<http://www.gronto.com> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.gronto.com/availableOn
+:availableOn rdf:type owl:ObjectProperty ;
+             rdfs:domain :GameMode ;
+             rdfs:range :Platform .
+
+
+###  http://www.gronto.com/hasGenre
+:hasGenre rdf:type owl:ObjectProperty ;
+          rdfs:domain :GameMode ;
+          rdfs:range :Genre .
+
+
+###  http://www.gronto.com/hasInteraction
+:hasInteraction rdf:type owl:ObjectProperty ;
+                rdfs:domain :GameMode ;
+                rdfs:range :InteractionType .
+
+
+###  http://www.gronto.com/hasMode
+:hasMode rdf:type owl:ObjectProperty ;
+         rdfs:domain :Game ;
+         rdfs:range :GameMode .
+
+
+###  http://www.gronto.com/playedIn
+:playedIn rdf:type owl:ObjectProperty ;
+          rdfs:domain :GameMode ;
+          rdfs:range :Environment .
+
+
+###  http://www.gronto.com/requiresEquipment
+:requiresEquipment rdf:type owl:ObjectProperty ;
+                   rdfs:domain :GameMode ;
+                   rdfs:range :Equipment .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.gronto.com#hasCost
+:hasCost rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Equipment ;
+         rdfs:range [ rdf:type rdfs:Datatype ;
+                      owl:onDatatype xsd:decimal ;
+                      owl:withRestrictions ( [ xsd:minInclusive 0
+                                             ]
+                                           )
+                    ] .
+
+
+###  http://www.gronto.com/difficulty
+:difficulty rdf:type owl:DatatypeProperty ;
+            rdfs:domain :GameMode ;
+            rdfs:range [ rdf:type rdfs:Datatype ;
+                         owl:onDatatype xsd:integer ;
+                         owl:withRestrictions ( [ xsd:minInclusive 1
+                                                ]
+                                                [ xsd:maxInclusive 5
+                                                ]
+                                              )
+                       ] .
+
+
+###  http://www.gronto.com/equipmentListComplete
+:equipmentListComplete rdf:type owl:DatatypeProperty ;
+                       rdfs:domain :GameMode ;
+                       rdfs:range xsd:boolean .
+
+
+###  http://www.gronto.com/hasDescription
+:hasDescription rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Game ;
+                rdfs:range xsd:string .
+
+
+###  http://www.gronto.com/hasName
+:hasName rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Game ;
+         rdfs:range xsd:string .
+
+
+###  http://www.gronto.com/hasRating
+:hasRating rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Game ;
+           rdfs:range [ rdf:type rdfs:Datatype ;
+                        owl:onDatatype xsd:positiveInteger ;
+                        owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:positiveInteger
+                                               ]
+                                               [ xsd:maxInclusive "10"^^xsd:positiveInteger
+                                               ]
+                                             )
+                      ] .
+
+
+###  http://www.gronto.com/hasReview
+:hasReview rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Game ;
+           rdfs:range xsd:string .
+
+
+###  http://www.gronto.com/maxDuration
+:maxDuration rdf:type owl:DatatypeProperty ;
+             rdfs:domain :GameMode ;
+             rdfs:range xsd:positiveInteger .
+
+
+###  http://www.gronto.com/maxPlayers
+:maxPlayers rdf:type owl:DatatypeProperty ;
+            rdfs:domain :GameMode ;
+            rdfs:range xsd:positiveInteger .
+
+
+###  http://www.gronto.com/minAge
+:minAge rdf:type owl:DatatypeProperty ;
+        rdfs:domain :GameMode ;
+        rdfs:range xsd:nonNegativeInteger .
+
+
+###  http://www.gronto.com/minDuration
+:minDuration rdf:type owl:DatatypeProperty ;
+             rdfs:domain :GameMode ;
+             rdfs:range xsd:positiveInteger .
+
+
+###  http://www.gronto.com/minPlayers
+:minPlayers rdf:type owl:DatatypeProperty ;
+            rdfs:domain :GameMode ;
+            rdfs:range xsd:positiveInteger .
+
+
+###  http://www.gronto.com/physicalActivity
+:physicalActivity rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :GameMode ;
+                  rdfs:range [ rdf:type rdfs:Datatype ;
+                               owl:onDatatype xsd:integer ;
+                               owl:withRestrictions ( [ xsd:minInclusive 1
+                                                      ]
+                                                      [ xsd:maxInclusive 5
+                                                      ]
+                                                    )
+                             ] .
+
+
+###  http://www.gronto.com/requiresInternet
+:requiresInternet rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :GameMode ;
+                  rdfs:range xsd:boolean .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.gronto.com/BoardGame
+:BoardGame rdf:type owl:Class ;
+           rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/CardGame
+:CardGame rdf:type owl:Class ;
+          rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/CompetetiveGame
+:CompetetiveGame rdf:type owl:Class ;
+                 owl:equivalentClass [ rdf:type owl:Restriction ;
+                                       owl:onProperty :hasMode ;
+                                       owl:someValuesFrom [ owl:intersectionOf ( :GameMode
+                                                                                 [ rdf:type owl:Restriction ;
+                                                                                   owl:onProperty :hasInteraction ;
+                                                                                   owl:hasValue :Competitive
+                                                                                 ]
+                                                                               ) ;
+                                                            rdf:type owl:Class
+                                                          ]
+                                     ] ;
+                 rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/CooperativeGame
+:CooperativeGame rdf:type owl:Class ;
+                 owl:equivalentClass [ owl:intersectionOf ( :Game
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty :hasMode ;
+                                                              owl:someValuesFrom [ owl:intersectionOf ( :GameMode
+                                                                                                        [ rdf:type owl:Restriction ;
+                                                                                                          owl:onProperty :hasInteraction ;
+                                                                                                          owl:hasValue :Cooperative
+                                                                                                        ]
+                                                                                                      ) ;
+                                                                                   rdf:type owl:Class
+                                                                                 ]
+                                                            ]
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] ;
+                 rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/DigitalEquipment
+:DigitalEquipment rdf:type owl:Class ;
+                  rdfs:subClassOf :Equipment .
+
+
+###  http://www.gronto.com/DigitalGameMode
+:DigitalGameMode rdf:type owl:Class ;
+                 rdfs:subClassOf :GameMode ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty :availableOn ;
+                                   owl:someValuesFrom :Platform
+                                 ] .
+
+
+###  http://www.gronto.com/Environment
+:Environment rdf:type owl:Class .
+
+
+###  http://www.gronto.com/Equipment
+:Equipment rdf:type owl:Class .
+
+
+###  http://www.gronto.com/Game
+:Game rdf:type owl:Class ;
+      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasMode ;
+                        owl:someValuesFrom :GameMode
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasName ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:string
+                      ] .
+
+
+###  http://www.gronto.com/GameMode
+:GameMode rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasInteraction ;
+                            owl:someValuesFrom :InteractionType
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty [ owl:inverseOf :hasMode
+                                           ] ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onClass :Game
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :equipmentListComplete ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:boolean
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :maxDuration ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:positiveInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :maxPlayers ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:positiveInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :minDuration ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:positiveInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :minPlayers ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:positiveInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :requiresInternet ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:boolean
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :difficulty ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:integer
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :minAge ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:nonNegativeInteger
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :physicalActivity ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:integer
+                          ] .
+
+
+###  http://www.gronto.com/Genre
+:Genre rdf:type owl:Class .
+
+
+###  http://www.gronto.com/InteractionType
+:InteractionType rdf:type owl:Class .
+
+
+###  http://www.gronto.com/LargeGroupGame
+:LargeGroupGame rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( :Game
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :hasMode ;
+                                                             owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                  owl:onProperty :maxPlayers ;
+                                                                                  owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                       owl:onDatatype xsd:integer ;
+                                                                                                       owl:withRestrictions ( [ xsd:minInclusive 6
+                                                                                                                              ]
+                                                                                                                            )
+                                                                                                     ]
+                                                                                ]
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/LocalMultiplayerGame
+:LocalMultiplayerGame rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( :Game
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :hasMode ;
+                                                                   owl:someValuesFrom [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                                                               owl:onProperty :maxPlayers ;
+                                                                                                               owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                                                    owl:onDatatype xsd:integer ;
+                                                                                                                                    owl:withRestrictions ( [ xsd:minInclusive 2
+                                                                                                                                                           ]
+                                                                                                                                                         )
+                                                                                                                                  ]
+                                                                                                             ]
+                                                                                                             [ rdf:type owl:Restriction ;
+                                                                                                               owl:onProperty :requiresInternet ;
+                                                                                                               owl:hasValue "false"^^xsd:boolean
+                                                                                                             ]
+                                                                                                           ) ;
+                                                                                        rdf:type owl:Class
+                                                                                      ]
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/MultiplayerGame
+:MultiplayerGame rdf:type owl:Class ;
+                 owl:equivalentClass [ owl:intersectionOf ( :Game
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty :hasMode ;
+                                                              owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                   owl:onProperty :maxPlayers ;
+                                                                                   owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                        owl:onDatatype xsd:integer ;
+                                                                                                        owl:withRestrictions ( [ xsd:minInclusive 2
+                                                                                                                               ]
+                                                                                                                             )
+                                                                                                      ]
+                                                                                 ]
+                                                            ]
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] ;
+                 rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/OfflineGame
+:OfflineGame rdf:type owl:Class ;
+             owl:equivalentClass [ rdf:type owl:Restriction ;
+                                   owl:onProperty :hasMode ;
+                                   owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                        owl:onProperty :requiresInternet ;
+                                                        owl:hasValue "false"^^xsd:boolean
+                                                      ]
+                                 ] ;
+             rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/OnlineMultiplayerGame
+:OnlineMultiplayerGame rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( :Game
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty :hasMode ;
+                                                                    owl:someValuesFrom [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                                                                owl:onProperty :maxPlayers ;
+                                                                                                                owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                                                     owl:onDatatype xsd:integer ;
+                                                                                                                                     owl:withRestrictions ( [ xsd:minInclusive 2
+                                                                                                                                                            ]
+                                                                                                                                                          )
+                                                                                                                                   ]
+                                                                                                              ]
+                                                                                                              [ rdf:type owl:Restriction ;
+                                                                                                                owl:onProperty :requiresInternet ;
+                                                                                                                owl:hasValue "true"^^xsd:boolean
+                                                                                                              ]
+                                                                                                            ) ;
+                                                                                         rdf:type owl:Class
+                                                                                       ]
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] ;
+                       rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/OutdoorGame
+:OutdoorGame rdf:type owl:Class ;
+             owl:equivalentClass [ owl:intersectionOf ( :Game
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :hasMode ;
+                                                          owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty :playedIn ;
+                                                                               owl:hasValue :Outdoor
+                                                                             ]
+                                                        ]
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] ;
+             rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/PhysicalEquipment
+:PhysicalEquipment rdf:type owl:Class ;
+                   rdfs:subClassOf :Equipment .
+
+
+###  http://www.gronto.com/PhysicalGame
+:PhysicalGame rdf:type owl:Class ;
+              rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/PhysicalGameMode
+:PhysicalGameMode rdf:type owl:Class ;
+                  rdfs:subClassOf :GameMode .
+
+
+###  http://www.gronto.com/Platform
+:Platform rdf:type owl:Class .
+
+
+###  http://www.gronto.com/ShortGame
+:ShortGame rdf:type owl:Class ;
+           owl:equivalentClass [ owl:intersectionOf ( :Game
+                                                      [ rdf:type owl:Restriction ;
+                                                        owl:onProperty :hasMode ;
+                                                        owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                             owl:onProperty :maxDuration ;
+                                                                             owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                  owl:onDatatype xsd:integer ;
+                                                                                                  owl:withRestrictions ( [ xsd:maxInclusive 30
+                                                                                                                         ]
+                                                                                                                       )
+                                                                                                ]
+                                                                           ]
+                                                      ]
+                                                    ) ;
+                                 rdf:type owl:Class
+                               ] ;
+           rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/SingleplayerGame
+:SingleplayerGame rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( :Game
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :hasMode ;
+                                                               owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                    owl:onProperty :minPlayers ;
+                                                                                    owl:hasValue 1
+                                                                                  ]
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] ;
+                  rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/StrategyGame
+:StrategyGame rdf:type owl:Class ;
+              owl:equivalentClass [ owl:intersectionOf ( :Game
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty :hasMode ;
+                                                           owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                owl:onProperty :hasGenre ;
+                                                                                owl:hasValue :Strategy
+                                                                              ]
+                                                         ]
+                                                       ) ;
+                                    rdf:type owl:Class
+                                  ] ;
+              rdfs:subClassOf :Game .
+
+
+###  http://www.gronto.com/VideoGame
+:VideoGame rdf:type owl:Class ;
+           rdfs:subClassOf :Game ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasMode ;
+                             owl:someValuesFrom :DigitalGameMode
+                           ] .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.gronto.com/Action
+:Action rdf:type owl:NamedIndividual ,
+                 :Genre .
+
+
+###  http://www.gronto.com/Android
+:Android rdf:type owl:NamedIndividual ,
+                  :Platform .
+
+
+###  http://www.gronto.com/Ball
+:Ball rdf:type owl:NamedIndividual ,
+               :PhysicalEquipment ;
+      :hasCost 10.00 .
+
+
+###  http://www.gronto.com/CatanSet
+:CatanSet rdf:type owl:NamedIndividual ,
+                   :PhysicalEquipment .
+
+
+###  http://www.gronto.com/Chess
+:Chess rdf:type owl:NamedIndividual ,
+                :BoardGame ;
+       :hasMode :ChessClassic ;
+       :hasDescription "A strategic game for two players" ;
+       :hasName "Chess" .
+
+
+###  http://www.gronto.com/ChessBoard
+:ChessBoard rdf:type owl:NamedIndividual ,
+                     :PhysicalEquipment .
+
+
+###  http://www.gronto.com/ChessClassic
+:ChessClassic rdf:type owl:NamedIndividual ,
+                       :PhysicalGameMode ;
+              :hasGenre :Strategy ;
+              :hasInteraction :Competitive ;
+              :maxPlayers 2 ;
+              :minPlayers 2 ;
+              :requiresInternet "false"^^xsd:boolean .
+
+
+###  http://www.gronto.com/ChessPieces
+:ChessPieces rdf:type owl:NamedIndividual ,
+                      :PhysicalEquipment .
+
+
+###  http://www.gronto.com/Competitive
+:Competitive rdf:type owl:NamedIndividual ,
+                      :InteractionType ;
+             owl:differentFrom :Cooperative ,
+                               :Indenpendent .
+
+
+###  http://www.gronto.com/Computer
+:Computer rdf:type owl:NamedIndividual ,
+                   :DigitalEquipment .
+
+
+###  http://www.gronto.com/Controller
+:Controller rdf:type owl:NamedIndividual ,
+                     :DigitalEquipment .
+
+
+###  http://www.gronto.com/Cooperative
+:Cooperative rdf:type owl:NamedIndividual ,
+                      :InteractionType ;
+             owl:differentFrom :Indenpendent .
+
+
+###  http://www.gronto.com/Dice
+:Dice rdf:type owl:NamedIndividual ,
+               :PhysicalEquipment .
+
+
+###  http://www.gronto.com/Horror
+:Horror rdf:type owl:NamedIndividual ,
+                 :Genre .
+
+
+###  http://www.gronto.com/Indenpendent
+:Indenpendent rdf:type owl:NamedIndividual ,
+                       :InteractionType .
+
+
+###  http://www.gronto.com/Indoor
+:Indoor rdf:type owl:NamedIndividual ,
+                 :Environment ;
+        owl:differentFrom :Outdoor .
+
+
+###  http://www.gronto.com/Keyboard
+:Keyboard rdf:type owl:NamedIndividual ,
+                   :DigitalEquipment .
+
+
+###  http://www.gronto.com/Monitor
+:Monitor rdf:type owl:NamedIndividual ,
+                  :DigitalEquipment .
+
+
+###  http://www.gronto.com/Mouse
+:Mouse rdf:type owl:NamedIndividual ,
+                :DigitalEquipment .
+
+
+###  http://www.gronto.com/Offline
+:Offline rdf:type owl:NamedIndividual .
+
+
+###  http://www.gronto.com/Online
+:Online rdf:type owl:NamedIndividual .
+
+
+###  http://www.gronto.com/Outdoor
+:Outdoor rdf:type owl:NamedIndividual ,
+                  :Environment .
+
+
+###  http://www.gronto.com/PC
+:PC rdf:type owl:NamedIndividual ,
+             :Platform .
+
+
+###  http://www.gronto.com/Paper
+:Paper rdf:type owl:NamedIndividual ,
+                :PhysicalEquipment .
+
+
+###  http://www.gronto.com/Pen
+:Pen rdf:type owl:NamedIndividual ,
+              :PhysicalEquipment .
+
+
+###  http://www.gronto.com/PlayingCards
+:PlayingCards rdf:type owl:NamedIndividual ,
+                       :PhysicalEquipment .
+
+
+###  http://www.gronto.com/Playstation4
+:Playstation4 rdf:type owl:NamedIndividual ,
+                       :Platform .
+
+
+###  http://www.gronto.com/Playstation5
+:Playstation5 rdf:type owl:NamedIndividual ,
+                       :Platform .
+
+
+###  http://www.gronto.com/Smartphone
+:Smartphone rdf:type owl:NamedIndividual ,
+                     :DigitalEquipment .
+
+
+###  http://www.gronto.com/Strategy
+:Strategy rdf:type owl:NamedIndividual ,
+                   :Genre .
+
+
+###  http://www.gronto.com/VRHeadset
+:VRHeadset rdf:type owl:NamedIndividual ,
+                    :DigitalEquipment .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
