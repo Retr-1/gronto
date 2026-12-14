@@ -12,6 +12,12 @@
 #    Object Properties
 #################################################################
 
+###  http://www.gronto.com#requiresPlayingArea
+:requiresPlayingArea rdf:type owl:ObjectProperty ;
+                     rdfs:domain :GameMode ;
+                     rdfs:range :PlayingArea .
+
+
 ###  http://www.gronto.com/availableOn
 :availableOn rdf:type owl:ObjectProperty ;
              rdfs:domain :GameMode ;
@@ -52,17 +58,6 @@
 #    Data properties
 #################################################################
 
-###  http://www.gronto.com#hasCost
-:hasCost rdf:type owl:DatatypeProperty ;
-         rdfs:domain :Equipment ;
-         rdfs:range [ rdf:type rdfs:Datatype ;
-                      owl:onDatatype xsd:decimal ;
-                      owl:withRestrictions ( [ xsd:minInclusive 0
-                                             ]
-                                           )
-                    ] .
-
-
 ###  http://www.gronto.com/difficulty
 :difficulty rdf:type owl:DatatypeProperty ;
             rdfs:domain :GameMode ;
@@ -80,6 +75,17 @@
 :equipmentListComplete rdf:type owl:DatatypeProperty ;
                        rdfs:domain :GameMode ;
                        rdfs:range xsd:boolean .
+
+
+###  http://www.gronto.com/hasCost
+:hasCost rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Equipment ;
+         rdfs:range [ rdf:type rdfs:Datatype ;
+                      owl:onDatatype xsd:decimal ;
+                      owl:withRestrictions ( [ xsd:minInclusive 0
+                                             ]
+                                           )
+                    ] .
 
 
 ###  http://www.gronto.com/hasDescription
@@ -165,6 +171,10 @@
 #################################################################
 #    Classes
 #################################################################
+
+###  http://www.gronto.com#PlayingArea
+:PlayingArea rdf:type owl:Class .
+
 
 ###  http://www.gronto.com/BoardGame
 :BoardGame rdf:type owl:Class ;
@@ -524,6 +534,16 @@
 #################################################################
 #    Individuals
 #################################################################
+
+###  http://www.gronto.com#BasketballField
+:BasketballField rdf:type owl:NamedIndividual ,
+                          :PlayingArea .
+
+
+###  http://www.gronto.com#Unrestricted
+:Unrestricted rdf:type owl:NamedIndividual ,
+                       :Environment .
+
 
 ###  http://www.gronto.com/Action
 :Action rdf:type owl:NamedIndividual ,
